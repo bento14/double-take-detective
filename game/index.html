@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Take Detective — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='35' cy='50' r='26' fill='none' stroke='%23e63946' stroke-width='10'/%3E%3Ccircle cx='72' cy='50' r='18' fill='%23ffd93d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="badge" aria-hidden="true">◉◉</div>
+      <div>
+        <h1>Double Take Detective</h1>
+        <p id="tagline">Two pictures. One is lying. Circle every difference!</p>
+      </div>
+    </div>
+    <nav id="levels" aria-label="Choose a scene"></nav>
+    <div id="hud" aria-label="Game status">
+      <div class="stat big" id="counter"><span id="foundCount">3</span><small>found</small></div>
+      <div class="stat big warn" id="remainBox"><span id="remainCount">5</span><small>remain</small></div>
+      <div class="stat"><span id="timer">3:00</span><small>time</small></div>
+      <div class="stat"><span id="score">0</span><small>score</small></div>
+      <div class="stat"><span id="mistakes">0</span><small>misses</small></div>
+    </div>
+  </header>
+
+  <section id="boardWrap">
+    <figure class="panel" id="panelLeft">
+      <figcaption><span class="panelTag">ORIGINAL</span><span class="sceneName"></span></figcaption>
+      <div class="canvasBox"><canvas id="canvasLeft" width="600" height="500" aria-label="Original picture. Click a difference."></canvas></div>
+    </figure>
+    <div id="vs" aria-hidden="true"><span>VS</span><small>spot<br>them</small></div>
+    <figure class="panel" id="panelRight">
+      <figcaption><span class="panelTag alt">THE TWIN</span><span class="sceneName"></span></figcaption>
+      <div class="canvasBox"><canvas id="canvasRight" width="600" height="500" aria-label="Twin picture. Click a difference."></canvas></div>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlayCard">
+        <div id="overlayStars">★★★</div>
+        <h2 id="overlayTitle">Case closed!</h2>
+        <p id="overlayText"></p>
+        <div id="overlayButtons">
+          <button id="nextBtn" type="button">Next scene →</button>
+          <button id="replayBtn" type="button">Replay</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="bottombar">
+    <div id="progress" aria-label="Differences found progress"></div>
+    <p id="message" role="status" aria-live="polite">Pip circled 3 for you — find the rest!</p>
+    <div id="controls">
+      <button id="hintBtn" type="button">💡 Hint <small>(H · −50)</small></button>
+      <button id="restartBtn" type="button">↻ Restart <small>(R)</small></button>
+      <button id="soundBtn" type="button">🔊 Sound <small>(M)</small></button>
+    </div>
+    <p id="keys">Click either picture · Arrows + Enter = magnifier · 1–4 scenes · Wrong click −5s</p>
+  </footer>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
